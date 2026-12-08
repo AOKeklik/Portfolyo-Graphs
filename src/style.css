@@ -1,6 +1,49 @@
 @import "tailwindcss";
 
+@theme {
+  --color-primary: #f97316;
+  --color-primary-dark: #ea580c;
+}
+
+
+* {
+  -webkit-user-select: none; /* Safari */
+  -moz-user-select: none;    /* Firefox */
+  -ms-user-select: none;     /* IE/Edge */
+  user-select: none;         /* Standart */
+}
 
 html {
   scroll-behavior: smooth;
+
 }
+
+/* //////////////// SWIPPER SLIDER //////////////// */
+
+/* Swiper pagination'ı aşağı indir */
+.mySwiper .swiper-pagination {
+  bottom: 0 !important;
+}
+
+/* Slayt içeriğine alt boşluk */
+.mySwiper .swiper-slide {
+  padding-bottom: 3rem;
+}
+
+/* Pagination noktaları — primary */
+.mySwiper .swiper-pagination-bullet {
+  background-color: #f97316 !important;
+  opacity: 0.4;
+}
+.mySwiper .swiper-pagination-bullet-active {
+  background-color: #f97316 !important;
+  opacity: 1;
+}
+
+/* Ok butonları — primary */
+.mySwiper .swiper-button-next,
+.mySwiper .swiper-button-prev {
+  color: #f97316 !important;
+}
+
+/* //////////////// SWIPPER SLIDER //////////////// */
