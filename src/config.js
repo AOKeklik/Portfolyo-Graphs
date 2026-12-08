@@ -3,6 +3,7 @@
 export const site = {
   name: 'Grafika & Ilustracja',
   tagline: 'Kreatywna grafika, która przyciąga wzrok',
+  url: 'https://portfolyo-graphs.netlify.app/',
   year: new Date().getFullYear(),
 }
 

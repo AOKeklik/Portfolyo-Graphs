@@ -18,12 +18,9 @@ const categories = [
 
 const works = [
   { id: 1,  title: 'Wizytówka',            category: 'wizytowka',  img: new URL('../assets/businesscard-1.webp', import.meta.url).href },
-  { id: 2,  title: 'Wizytówka',            category: 'wizytowka',  img: 'https://placehold.co/1000x1000/1e293b/f97316?text=Wizytówka+2' },
-  { id: 3,  title: 'Wizytówka',            category: 'wizytowka',  img: 'https://placehold.co/1000x1000/1e293b/f97316?text=Wizytówka+3' },
-  { id: 4,  title: 'Wizytówka',            category: 'wizytowka',  img: 'https://placehold.co/1000x1000/1e293b/f97316?text=Wizytówka+4' },
+  { id: 2,  title: 'Wizytówka',            category: 'wizytowka',  img: new URL('../assets/businesscard-2.webp', import.meta.url).href },
+  { id: 3,  title: 'Wizytówka',            category: 'wizytowka',  img: new URL('../assets/businesscard-3.webp', import.meta.url).href },
   { id: 5,  title: 'Ulotka',               category: 'ulotka',     img: new URL('../assets/warszawa.webp', import.meta.url).href },
-  { id: 6,  title: 'Plakat',               category: 'plakat',     img: 'https://placehold.co/1000x1000/1e293b/f97316?text=Plakat' },
-  { id: 7,  title: 'Magnes',               category: 'magnes',     img: 'https://placehold.co/1000x1000/1e293b/f97316?text=Magnes' },
   { id: 8,  title: 'Prezentacja Produktu', category: 'prezentacja',img: new URL('../assets/shoe.webp', import.meta.url).href },
   { id: 9,  title: 'Prezentacja Produktu', category: 'prezentacja',img: new URL('../assets/rentcar.webp', import.meta.url).href },
   { id: 10, title: 'Logo',                 category: 'logo',       img: new URL('../assets/logo.webp', import.meta.url).href },
@@ -31,6 +28,11 @@ const works = [
   { id: 12, title: 'Fotomontaż',           category: 'fotomontaz', img: new URL('../assets/meta.webp', import.meta.url).href },
   { id: 13, title: 'Fotomontaż',           category: 'fotomontaz', img: new URL('../assets/melisa.webp', import.meta.url).href },
 ]
+
+// Sadece içinde en az 1 görsel olan kategorileri göster
+const activeCategories = categories.filter(
+  c => c.key === 'all' || works.some(w => w.category === c.key)
+)
 
 export function Gallery() {
   return `
@@ -41,7 +43,7 @@ export function Gallery() {
 
         <!-- Filtry -->
         <div id="filterBar" class="flex flex-wrap justify-center gap-3 mb-10">
-        ${categories.map(c => PrimaryButton({
+        ${activeCategories.map(c => PrimaryButton({
             label: c.label,
             variant: 'filter',
             size: 'sm',
@@ -76,7 +78,7 @@ function renderGrid(filter = 'all') {
   const filtered = filter === 'all' ? works : works.filter(w => w.category === filter)
 
   grid.innerHTML = filtered.map(w => `
-    <div class="group bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 hover:border-primary/50 transition">
+    <div class="group bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 hover:border-primary/50 transition" data-card="${w.id}">
       <div class="overflow-hidden aspect-square">
         <img
           src="${w.img}"
@@ -84,6 +86,7 @@ function renderGrid(filter = 'all') {
           loading="lazy"
           class="w-full h-full object-cover group-hover:scale-105 transition duration-500 cursor-zoom-in"
           data-id="${w.id}"
+          onerror="this.closest('[data-card]').remove(); revalidateFilters()"
         />
       </div>
       <div class="p-5 flex items-center justify-between">
@@ -107,6 +110,48 @@ function renderGrid(filter = 'all') {
 
   grid.querySelectorAll('img[data-id]').forEach(img => {
     img.addEventListener('click', () => openLightbox(Number(img.dataset.id)))
+  })
+}
+
+// Görsel yüklenemezse, kategoride başka görsel kalmadıysa filtreyi gizle
+function revalidateFilters() {
+  const grid = document.getElementById('galleryGrid')
+  const filterBar = document.getElementById('filterBar')
+  if (!grid || !filterBar) return
+
+  // Şu an grid'de görünen kartların kategorilerini al
+  const visibleIds = [...grid.querySelectorAll('[data-card]')].map(el => Number(el.dataset.card))
+  const visibleWorks = works.filter(w => visibleIds.includes(w.id))
+
+  // Aktif kategori
+  const activeBtn = document.querySelector('.filter-btn[data-active="true"]')
+  const currentFilter = activeBtn?.dataset.filter || 'all'
+
+  // Filtre barını yeniden oluştur (sadece görünür kategoriler)
+  const visibleCategories = categories.filter(
+    c => c.key === 'all' || visibleWorks.some(w => w.category === c.key)
+  )
+
+  filterBar.innerHTML = visibleCategories.map(c => PrimaryButton({
+    label: c.label,
+    variant: 'filter',
+    size: 'sm',
+    type: 'button',
+    className: 'filter-btn',
+    dataFilter: c.key,
+    dataActive: c.key === currentFilter ? 'true' : 'false',
+  })).join('')
+
+  bindFilterButtons()
+}
+
+function bindFilterButtons() {
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.dataset.active = 'false')
+      btn.dataset.active = 'true'
+      renderGrid(btn.dataset.filter)
+    })
   })
 }
 
@@ -150,14 +195,7 @@ function closeLightbox() {
 
 export function initGallery() {
   renderGrid()
-
-  document.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.filter-btn').forEach(b => b.dataset.active = 'false')
-      btn.dataset.active = 'true'
-      renderGrid(btn.dataset.filter)
-    })
-  })
+  bindFilterButtons()
 
   document.getElementById('lightboxClose').addEventListener('click', closeLightbox)
   document.getElementById('lightbox').addEventListener('click', (e) => {
