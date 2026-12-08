@@ -31,18 +31,18 @@ html {
 }
 
 /* Pagination noktaları — primary */
-.mySwiper .swiper-pagination-bullet {
+.swiper-pagination-bullet {
   background-color: #f97316 !important;
   opacity: 0.4;
 }
-.mySwiper .swiper-pagination-bullet-active {
+.swiper-pagination-bullet-active {
   background-color: #f97316 !important;
   opacity: 1;
 }
 
 /* Ok butonları — primary */
-.mySwiper .swiper-button-next,
-.mySwiper .swiper-button-prev {
+.swiper-button-next,
+.swiper-button-prev {
   color: #f97316 !important;
 }
 

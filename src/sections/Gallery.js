@@ -17,19 +17,19 @@ const categories = [
 ]
 
 const works = [
-  { id: 1,  title: 'Wizytówka',            category: 'wizytowka',  img: 'https://placehold.co/1000x1000/1e293b/f97316?text=Wizytówka+1' },
+  { id: 1,  title: 'Wizytówka',            category: 'wizytowka',  img: new URL('../assets/businesscard-1.webp', import.meta.url).href },
   { id: 2,  title: 'Wizytówka',            category: 'wizytowka',  img: 'https://placehold.co/1000x1000/1e293b/f97316?text=Wizytówka+2' },
   { id: 3,  title: 'Wizytówka',            category: 'wizytowka',  img: 'https://placehold.co/1000x1000/1e293b/f97316?text=Wizytówka+3' },
   { id: 4,  title: 'Wizytówka',            category: 'wizytowka',  img: 'https://placehold.co/1000x1000/1e293b/f97316?text=Wizytówka+4' },
-  { id: 5,  title: 'Ulotka',               category: 'ulotka',     img: 'https://placehold.co/1000x1000/1e293b/f97316?text=Ulotka' },
+  { id: 5,  title: 'Ulotka',               category: 'ulotka',     img: new URL('../assets/warszawa.webp', import.meta.url).href },
   { id: 6,  title: 'Plakat',               category: 'plakat',     img: 'https://placehold.co/1000x1000/1e293b/f97316?text=Plakat' },
   { id: 7,  title: 'Magnes',               category: 'magnes',     img: 'https://placehold.co/1000x1000/1e293b/f97316?text=Magnes' },
-  { id: 8,  title: 'Prezentacja Produktu', category: 'prezentacja',img: 'https://placehold.co/1000x1000/1e293b/f97316?text=Prezentacja+1' },
-  { id: 9,  title: 'Prezentacja Produktu', category: 'prezentacja',img: 'https://placehold.co/1000x1000/1e293b/f97316?text=Prezentacja+2' },
-  { id: 10, title: 'Logo',                 category: 'logo',       img: 'https://placehold.co/1000x1000/1e293b/f97316?text=Logo' },
-  { id: 11, title: 'Fotomontaż',           category: 'fotomontaz', img: 'https://placehold.co/1000x1000/1e293b/f97316?text=Fotomontaż+1' },
-  { id: 12, title: 'Fotomontaż',           category: 'fotomontaz', img: 'https://placehold.co/1000x1000/1e293b/f97316?text=Fotomontaż+2' },
-  { id: 13, title: 'Fotomontaż',           category: 'fotomontaz', img: 'https://placehold.co/1000x1000/1e293b/f97316?text=Fotomontaż+3' },
+  { id: 8,  title: 'Prezentacja Produktu', category: 'prezentacja',img: new URL('../assets/shoe.webp', import.meta.url).href },
+  { id: 9,  title: 'Prezentacja Produktu', category: 'prezentacja',img: new URL('../assets/rentcar.webp', import.meta.url).href },
+  { id: 10, title: 'Logo',                 category: 'logo',       img: new URL('../assets/logo.webp', import.meta.url).href },
+  { id: 11, title: 'Fotomontaż',           category: 'fotomontaz', img: new URL('../assets/skyscrapers.webp', import.meta.url).href },
+  { id: 12, title: 'Fotomontaż',           category: 'fotomontaz', img: new URL('../assets/meta.webp', import.meta.url).href },
+  { id: 13, title: 'Fotomontaż',           category: 'fotomontaz', img: new URL('../assets/melisa.webp', import.meta.url).href },
 ]
 
 export function Gallery() {
@@ -92,13 +92,15 @@ function renderGrid(filter = 'all') {
           <p class="text-sm text-slate-400">${categories.find(c => c.key === w.category)?.label}</p>
         </div>
         <a
-          href="${w.img}"
-          download="${w.title}.png"
-          target="_blank"
-          class="text-primary hover:text-primary-dark transition text-xl"
-          title="Pobierz"
-          onclick="event.stopPropagation()"
-        >⬇</a>
+            href="${w.img}"
+            download="${w.title}.webp"
+            target="_blank"
+            class="text-primary hover:text-primary-dark transition text-xl"
+            title="Pobierz"
+            onclick="event.stopPropagation()"
+        >
+            <i class="bi bi-download"></i>
+        </a>
       </div>
     </div>
   `).join('')
@@ -114,7 +116,7 @@ function openLightbox(id) {
   const lightbox = document.getElementById('lightbox')
 
   wrapper.innerHTML = works.map(w => `
-    <div class="swiper-slide flex items-center justify-center p-4">
+    <div class="swiper-slide !flex items-center justify-center p-4">
       <img src="${w.img}" alt="${w.title}" class="max-w-full max-h-[85vh] object-contain rounded-lg" />
     </div>
   `).join('')
