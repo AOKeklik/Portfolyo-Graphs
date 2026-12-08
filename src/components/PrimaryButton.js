@@ -20,7 +20,7 @@ export function PrimaryButton({
 
   const variants = {
     solid:
-      'bg-primary text-black hover:bg-primary-dark active:scale-95 shadow-lg shadow-primary/20',
+      'bg-primary text-white hover:bg-primary-dark active:scale-95 shadow-lg shadow-primary/20',
     outline:
       'border-2 border-primary text-primary hover:bg-primary hover:text-black active:scale-95',
     filter:
