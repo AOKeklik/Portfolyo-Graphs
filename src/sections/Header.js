@@ -4,12 +4,13 @@ export function Header() {
       <div class="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
 
         <!-- Logo -->
-        <a href="#" class="text-xl font-bold bg-gradient-to-r from-pink-500 to-yellow-400 bg-clip-text text-transparent">
-          🎨 Moje Portfolio
+        <a href="#home" class="text-xl font-bold bg-gradient-to-r from-pink-500 to-yellow-400 bg-clip-text text-transparent">
+          🎨 Grafika & Ilustracja
         </a>
 
         <!-- Menu desktopowe -->
         <div class="hidden md:flex gap-8 text-sm font-medium text-slate-300">
+          <a href="#home" class="hover:text-yellow-400 transition">Start</a>
           <a href="#galeri" class="hover:text-yellow-400 transition">Moje Grafiki</a>
           <a href="#iletisim" class="hover:text-yellow-400 transition">Kontakt</a>
         </div>
@@ -26,6 +27,7 @@ export function Header() {
 
       <!-- Menu mobilne -->
       <div id="mobileMenu" class="hidden md:hidden flex-col gap-2 px-6 pb-4 text-slate-300 text-sm font-medium">
+        <a href="#home" class="py-2 border-b border-slate-800 hover:text-yellow-400 transition">Start</a>
         <a href="#galeri" class="py-2 border-b border-slate-800 hover:text-yellow-400 transition">Moje Grafiki</a>
         <a href="#iletisim" class="py-2 hover:text-yellow-400 transition">Kontakt</a>
       </div>
